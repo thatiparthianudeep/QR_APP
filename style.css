@@ -1,0 +1,751 @@
+/* ========================================
+   GLOBAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+
+    background: #030014;
+
+    position: relative;
+}
+
+
+/* ========================================
+   AURORA BACKGROUND
+======================================== */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    width: 600px;
+    height: 600px;
+
+    top: -150px;
+    left: -100px;
+
+    background: radial-gradient(
+        circle,
+        rgba(120, 40, 255, 0.45),
+        transparent 65%
+    );
+
+    filter: blur(60px);
+
+    animation: auroraOne 10s ease-in-out infinite alternate;
+
+    z-index: -2;
+
+    pointer-events: none;
+}
+
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 650px;
+    height: 650px;
+
+    right: -150px;
+    bottom: -200px;
+
+    background: radial-gradient(
+        circle,
+        rgba(0, 180, 255, 0.40),
+        transparent 65%
+    );
+
+    filter: blur(70px);
+
+    animation: auroraTwo 12s ease-in-out infinite alternate;
+
+    z-index: -2;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   AURORA ANIMATIONS
+======================================== */
+
+@keyframes auroraOne {
+
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(200px, 100px) scale(1.2);
+    }
+
+    100% {
+        transform: translate(100px, 250px) scale(1);
+    }
+
+}
+
+
+@keyframes auroraTwo {
+
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(-200px, -100px) scale(1.2);
+    }
+
+    100% {
+        transform: translate(-100px, -250px) scale(1);
+    }
+
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+#Header {
+
+    padding: 20px;
+
+    text-align: center;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    border-radius: 70px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+#Header h1 {
+
+    font-size: 48px;
+
+    color: white;
+
+    margin: 20px 0;
+}
+
+
+#Header p {
+
+    font-size: 18px;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    margin-bottom: 40px;
+}
+
+
+/* ========================================
+   CONTENT
+======================================== */
+
+#content {
+
+    padding: 20px;
+
+    font-size: 18px;
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+/* ========================================
+   FORM
+======================================== */
+
+#qrForm {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    width: 100%;
+}
+
+
+/* ========================================
+   INPUT LABEL
+======================================== */
+
+#qrForm label {
+
+    font-size: 18px;
+
+    color: white;
+
+    margin-bottom: 10px;
+}
+
+
+/* ========================================
+   TEXT INPUT
+======================================== */
+
+#textInput {
+
+    width: 480px;
+
+    max-width: 90vw;
+
+    padding: 14px 18px;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    color: white;
+
+    font-size: 16px;
+
+    border: 1px solid rgba(0, 191, 255, 0.5);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    box-shadow:
+        0 0 10px rgba(0, 191, 255, 0.15);
+
+    transition: 0.3s ease;
+}
+
+
+#textInput:focus {
+
+    border-color: #00bfff;
+
+    box-shadow:
+        0 0 8px #00bfff,
+        0 0 20px rgba(0, 191, 255, 0.4);
+
+    transform: scale(1.02);
+}
+
+
+#textInput::placeholder {
+
+    color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* ========================================
+   COLOR CONTROLS
+======================================== */
+
+#colorControl {
+
+    margin: 20px auto;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+
+#colorControl label {
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    margin: 0;
+}
+
+
+#qrColor,
+#qrBgColor {
+
+    width: 45px;
+
+    height: 35px;
+
+    padding: 2px;
+
+    background: transparent;
+
+    border: 1px solid #00bfff;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 8px rgba(0, 191, 255, 0.4);
+
+    transition: 0.3s ease;
+}
+
+
+#qrColor:hover,
+#qrBgColor:hover {
+
+    box-shadow:
+        0 0 10px #00bfff,
+        0 0 20px rgba(0, 191, 255, 0.5);
+
+    transform: scale(1.05);
+}
+
+
+/* ========================================
+   SIZE CONTROL
+======================================== */
+
+#sizeControl {
+
+    margin: 10px auto 25px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+
+#sizeControl label {
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    color: white;
+
+    margin-right: 5px;
+}
+
+
+/* ========================================
+   ALL BUTTONS
+======================================== */
+
+button {
+
+    padding: 13px 28px;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    border: 1px solid #00bfff;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 8px rgba(0, 191, 255, 0.4);
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+button:hover {
+
+    background: #00bfff;
+
+    color: #020205;
+
+    box-shadow:
+        0 0 10px #00bfff,
+        0 0 25px #00bfff,
+        0 0 45px rgba(0, 191, 255, 0.5);
+
+    transform: translateY(-3px);
+}
+
+
+button:active {
+
+    transform: scale(0.96);
+}
+
+
+/* ========================================
+   SIZE BUTTONS
+======================================== */
+
+.sizeBtn {
+
+    padding: 8px 18px;
+
+    font-size: 14px;
+}
+
+
+.sizeBtn.active {
+
+    background: #00bfff;
+
+    color: #020205;
+
+    box-shadow:
+        0 0 10px #00bfff,
+        0 0 20px rgba(0, 191, 255, 0.5);
+
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   RESULT AREA
+======================================== */
+
+#resultArea {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+
+    width: fit-content;
+
+    margin: 30px auto;
+
+    position: relative;
+}
+
+
+
+/* ========================================
+   QR SECTION
+======================================== */
+
+#qrSection {
+
+    width: 280px;
+
+    min-height: 280px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   QR CODE
+======================================== */
+
+#qrCode {
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(0, 191, 255, 0.5);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 10px rgba(0, 191, 255, 0.3),
+        0 0 30px rgba(0, 191, 255, 0.15);
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.4s ease;
+}
+#qrCode:hover {
+    transform: scale(1.03);
+
+    border-color: #00bfff;
+
+    box-shadow:
+        0 0 15px #00bfff,
+        0 0 35px rgba(0, 191, 255, 0.5),
+        0 0 60px rgba(0, 191, 255, 0.2);
+}
+
+
+
+#qrCode.show {
+    display: flex;
+}
+
+
+/* ========================================
+   QR APPEAR ANIMATION
+======================================== */
+
+@keyframes qrAppear {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.7);
+        filter: blur(8px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.05);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* ========================================
+   QR SCANNER
+======================================== */
+
+#qrCode.show::after {
+    content: "";
+
+    position: absolute;
+    pointer-events: none;
+
+    left: 10px;
+    right: 10px;
+
+    top: 10px;
+
+    height: 2px;
+
+    background: #00bfff;
+
+    box-shadow:
+        0 0 5px #00bfff,
+        0 0 15px #00bfff,
+        0 0 30px rgba(0, 191, 255, 0.8);
+
+    animation: qrScanner 1.5s ease-in-out;
+}
+
+
+@keyframes qrScanner {
+
+    0% {
+        top: 10px;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        top: calc(100% - 10px);
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 10px;
+        opacity: 0;
+    }
+
+}
+
+
+/* ========================================
+   QR ACTION BUTTONS
+======================================== */
+
+#qrActions {
+    display: none;
+
+    flex-direction: column;
+    gap: 12px;
+
+    width: 280px;
+}
+
+#qrActions.show {
+    display: flex;
+
+    animation: buttonsSlide 0.6s ease-out;
+}
+#generateBtn {
+    margin: 10px auto 25px;
+
+    display: block;
+}
+
+/* ========================================
+   BUTTON SLIDE ANIMATION
+======================================== */
+
+@keyframes buttonsSlide {
+
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* ========================================
+   QR ACTION BUTTONS SIZE
+======================================== */
+
+#qrActions button {
+
+    width: 100%;
+
+    min-height: 55px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 750px) {
+
+    #Header h1 {
+
+        font-size: 36px;
+    }
+
+
+    #Header p {
+
+        font-size: 16px;
+    }
+
+
+    #resultArea {
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+
+    #qrSection {
+
+        width: 280px;
+
+        min-height: 280px;
+    }
+
+
+    #qrActions {
+
+        width: 280px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    #Header h1 {
+
+        font-size: 28px;
+    }
+
+
+    #textInput {
+
+        width: 90vw;
+    }
+
+
+    #colorControl {
+
+        max-width: 90vw;
+    }
+
+
+    #sizeControl {
+
+        max-width: 90vw;
+    }
+
+
+    #qrSection {
+
+        width: 260px;
+
+        min-height: 260px;
+    }
+
+
+    #qrActions {
+
+        width: 260px;
+    }
+
+}
+#generateArea {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+#generateBtn {
+    min-width: 220px;
+}

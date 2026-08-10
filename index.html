@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00bfff">
+</head>
+<body>
+   
+<div id="Header">
+
+    <h1>Welcome to QR Generator App</h1>
+
+    <p>This is a simple QR code generator.</p>
+
+</div>
+
+
+<div id="content">
+
+    <form id="qrForm">
+
+        <label for="textInput">
+            Enter text or URL
+        </label>
+
+        <br>
+        <br>
+
+        <input
+            type="text"
+            id="textInput"
+            required
+        >
+
+
+        <!-- =========================
+             COLOR CONTROLS
+        ========================== -->
+
+        <div id="colorControl">
+
+            <label for="qrColor">
+                QR Color
+            </label>
+
+            <input
+                type="color"
+                id="qrColor"
+                value="#000000"
+            >
+
+
+            <label for="qrBgColor">
+                Background
+            </label>
+
+            <input
+                type="color"
+                id="qrBgColor"
+                value="#ffffff"
+            >
+
+        </div>
+
+
+        <!-- =========================
+             SIZE CONTROLS
+        ========================== -->
+
+        <div id="sizeControl">
+
+            <label>
+                QR Size
+            </label>
+
+            <button
+                type="button"
+                class="sizeBtn"
+                data-size="140"
+            >
+                Small
+            </button>
+
+            <button
+                type="button"
+                class="sizeBtn active"
+                data-size="180"
+            >
+                Medium
+            </button>
+
+            <button
+                type="button"
+                class="sizeBtn"
+                data-size="240"
+            >
+                Large
+            </button>
+
+        </div>
+<div id="generateArea">
+
+    <button type="submit" id="generateBtn">
+        Generate QR Code
+    </button>
+
+</div>
+
+
+<div id="resultArea">
+
+    <div id="qrCode"></div>
+
+    <div id="qrActions">
+
+        <button type="button" id="downloadBtn">
+            Download QR
+        </button>
+
+        <button type="button" id="copyBtn">
+            Copy QR
+        </button>
+
+        <button type="button" id="shareBtn">
+            Share QR
+        </button>
+
+        <button type="button" id="clearBtn">
+            Clear
+        </button>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </form>
+
+</div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
