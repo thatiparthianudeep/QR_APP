@@ -64,6 +64,13 @@ form.addEventListener("submit", function(event) {
         return;
     }
 
+    // Check QR library
+    if (typeof QRCode === "undefined") {
+        alert("QR library is not loaded.");
+        console.error("QRCode is not defined");
+        return;
+    }
+
     qrCode.innerHTML = "";
 
     qrCode.classList.remove("show");
@@ -72,12 +79,17 @@ form.addEventListener("submit", function(event) {
     qrCode.style.display = "flex";
 
     new QRCode(qrCode, {
+
         text: text,
+
         width: qrSize,
         height: qrSize,
+
         colorDark: qrColor.value,
         colorLight: qrBgColor.value,
+
         correctLevel: QRCode.CorrectLevel.H
+
     });
 
     setTimeout(function() {
@@ -88,7 +100,6 @@ form.addEventListener("submit", function(event) {
     }, 50);
 
 });
-
 
 
 // =====================================
